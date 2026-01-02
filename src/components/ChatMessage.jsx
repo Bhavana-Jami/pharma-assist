@@ -1,5 +1,3 @@
-"use client"
-
 import { useState } from "react"
 import LowConfidenceAlert from "./LowConfidenceAlert.jsx"
 
@@ -8,8 +6,8 @@ export default function ChatMessage({ message }) {
 
   if (message.type === "user") {
     return (
-      <div className="flex justify-end">
-        <div className="bg-primary-600 text-white px-4 py-3 rounded-lg max-w-2xl">
+      <div className="flex justify-end bg-sky-200 rounded-sm">
+        <div className="bg-primary-600 text-black px-4 py-3 rounded-lg max-w-2xl">
           <p className="text-sm">{message.content}</p>
         </div>
       </div>
@@ -37,7 +35,7 @@ export default function ChatMessage({ message }) {
           <div className="flex-1">
             <p className="text-sm text-gray-900 leading-relaxed">{message.content}</p>
 
-            {message.confidence && (
+            {/* {message.confidence && (
               <div className="mt-3 flex items-center space-x-2">
                 <div className="flex-1 bg-gray-200 rounded-full h-1.5">
                   <div
@@ -53,7 +51,7 @@ export default function ChatMessage({ message }) {
                 </div>
                 <span className="text-xs text-gray-600">{Math.round(message.confidence * 100)}% confidence</span>
               </div>
-            )}
+            )} */}
 
             {message.sources && message.sources.length > 0 && (
               <div className="mt-3">

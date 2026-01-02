@@ -1,39 +1,46 @@
-import { useState } from "react"
+import { Routes, Route, Navigate } from "react-router-dom"
 import Login from "./components/Login"
+import Register from "./components/Register"
 import Chat from "./components/Chat"
+import ProtectedRoute from "./components/ProtectedRoute"
+import PageNotFound from "./components/PageNotFound"
 import AdminDashboard from "./components/AdminDashboard"
+import ErrorPage from "./components/ErrorPage"
+import Unauthorised from "./components/Unauthorised"
 
 function App() {
-  const [currentUser, setCurrentUser] = useState(null)
-  const [currentView, setCurrentView] = useState("login")
-
-  const handleLogin = (user) => {
-    setCurrentUser(user)
-    setCurrentView(user.role === "admin" ? "admin" : "chat")
-  }
-
-  const handleLogout = () => {
-    setCurrentUser(null)
-    setCurrentView("login")
-  }
-
-  const switchToChat = () => setCurrentView("chat")
-  const switchToAdmin = () => setCurrentView("admin")
-
   return (
-    <div className="min-h-screen">
-      {currentView === "login" && <Login onLogin={handleLogin} />}
-      {currentView === "chat" && (
-        <Chat
-          user={currentUser}
-          onLogout={handleLogout}
-          onSwitchToAdmin={currentUser?.role === "admin" ? switchToAdmin : null}
-        />
-      )}
-      {currentView === "admin" && (
-        <AdminDashboard user={currentUser} onLogout={handleLogout} onSwitchToChat={switchToChat} />
-      )}
-    </div>
+    <Routes>
+      {/* Public routes */}
+      <Route path="/login" element={<Login />} />
+      <Route path="/register" element={<Register />} />
+      <Route path="/" element={<Login />} />
+      <Route path="/error" element={<ErrorPage />} />
+      <Route path="/unauthorised" element={<Unauthorised/>} />
+
+      {/* User protected route */}
+      <Route
+        path="/chat"
+        element={
+          <ProtectedRoute allowedRoles={["pharmacist", "warehouse"]}>
+            <Chat />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/admin"
+        element={
+          <ProtectedRoute allowedRoles={["admin"]}>
+            <AdminDashboard />
+          </ProtectedRoute>
+        }
+      />
+
+
+      {/* Fallback */}
+      <Route path="*" element={<PageNotFound />} />
+    </Routes>
   )
 }
 

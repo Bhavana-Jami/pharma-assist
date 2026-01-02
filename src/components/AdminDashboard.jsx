@@ -1,8 +1,12 @@
-"use client"
-
 import { useState } from "react"
+import { useDispatch } from "react-redux"
+import { useNavigate } from "react-router-dom";
+import { logoutUser } from "../store/authSlice";
+import { Upload } from "lucide-react";
 
-export default function AdminDashboard({ user, onLogout, onSwitchToChat }) {
+export default function AdminDashboard({ user }) {
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
   const [stats, setStats] = useState({
     totalQueries: 245,
     avgConfidence: 0.87,
@@ -55,7 +59,13 @@ export default function AdminDashboard({ user, onLogout, onSwitchToChat }) {
   ])
 
   const [filter, setFilter] = useState("all")
-
+  const handleLogOut = () => {
+    dispatch(logoutUser())
+    navigate("/login")
+  }
+  const handleSwitchToChat = () => {
+    navigate("/chat")
+  }
   const filteredLogs = queryLogs.filter((log) => {
     if (filter === "all") return true
     if (filter === "low_confidence") return log.confidence < 0.6
@@ -74,10 +84,11 @@ export default function AdminDashboard({ user, onLogout, onSwitchToChat }) {
               <p className="text-sm text-gray-600">System monitoring and evaluation</p>
             </div>
             <div className="flex items-center space-x-3">
-              <button onClick={onSwitchToChat} className="btn btn-secondary">
+                <button onClick={() => alert("This feature is under development, will be availble soon!")} className="btn btn-secondary flex gap-2"> Upload File <Upload></Upload></button> 
+              <button onClick={handleSwitchToChat} className="btn btn-secondary">
                 Chat Interface
               </button>
-              <button onClick={onLogout} className="btn btn-secondary">
+              <button onClick={handleLogOut} className="btn btn-secondary">
                 Sign Out
               </button>
             </div>
@@ -232,13 +243,12 @@ export default function AdminDashboard({ user, onLogout, onSwitchToChat }) {
                       <div className="flex items-center space-x-2">
                         <div className="flex-1 bg-gray-200 rounded-full h-1.5 w-20">
                           <div
-                            className={`h-1.5 rounded-full ${
-                              log.confidence > 0.8
-                                ? "bg-green-500"
-                                : log.confidence > 0.6
-                                  ? "bg-yellow-500"
-                                  : "bg-red-500"
-                            }`}
+                            className={`h-1.5 rounded-full ${log.confidence > 0.8
+                              ? "bg-green-500"
+                              : log.confidence > 0.6
+                                ? "bg-yellow-500"
+                                : "bg-red-500"
+                              }`}
                             style={{ width: `${log.confidence * 100}%` }}
                           ></div>
                         </div>
@@ -247,9 +257,8 @@ export default function AdminDashboard({ user, onLogout, onSwitchToChat }) {
                     </td>
                     <td className="px-4 py-3">
                       <span
-                        className={`inline-flex items-center px-2 py-1 rounded-full text-xs font-medium ${
-                          log.status === "success" ? "bg-green-100 text-green-700" : "bg-yellow-100 text-yellow-700"
-                        }`}
+                        className={`inline-flex items-center px-2 py-1 rounded-full text-xs font-medium ${log.status === "success" ? "bg-green-100 text-green-700" : "bg-yellow-100 text-yellow-700"
+                          }`}
                       >
                         {log.status === "success" ? "Success" : "Needs Review"}
                       </span>

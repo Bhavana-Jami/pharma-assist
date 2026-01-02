@@ -1,28 +1,36 @@
-"use client"
-
-import { useState } from "react"
+import { useDispatch, useSelector } from "react-redux"
+import { useNavigate } from "react-router-dom"
+import { loginUser, updateField } from "../store/authSlice"
+import { useEffect } from "react"
 
 export default function Login({ onLogin }) {
-  const [email, setEmail] = useState("")
-  const [password, setPassword] = useState("")
-  const [role, setRole] = useState("pharmacist")
-  const [error, setError] = useState("")
-  const [isLoading, setIsLoading] = useState(false)
+  const dispatch = useDispatch()
+  const navigate = useNavigate()
 
-  const handleSubmit = async (e) => {
+  const { email, password, loading, error, role, user } = useSelector(
+    (state) => state.auth
+  )
+  useEffect(() => {
+    if (user !== null) {
+      navigate("/chat")
+    }
+  }, [user]);
+  const handleChange = (e) => {
+    dispatch(
+      updateField({
+        field: e.target.name,
+        value: e.target.value,
+      })
+    )
+  }
+
+  const handleSubmit = (e) => {
     e.preventDefault()
-    setError("")
-    setIsLoading(true)
 
-    // Simulate authentication
-    setTimeout(() => {
-      if (email && password) {
-        onLogin({ email, role, name: email.split("@")[0] })
-      } else {
-        setError("Please enter valid credentials")
-      }
-      setIsLoading(false)
-    }, 800)
+    dispatch(loginUser({ email, password, role }))
+      .unwrap()
+      .then(() => {
+      })
   }
 
   return (
@@ -47,11 +55,12 @@ export default function Login({ onLogin }) {
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
             <input
+              name="email"
               type="email"
               className="input"
-              placeholder="you@example.com"
+              placeholder="Email"
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              onChange={handleChange}
               required
             />
           </div>
@@ -59,30 +68,34 @@ export default function Login({ onLogin }) {
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">Password</label>
             <input
+              name="password"
               type="password"
               className="input"
-              placeholder="••••••••"
+
+              placeholder="Password"
               value={password}
-              onChange={(e) => setPassword(e.target.value)}
+              onChange={handleChange}
               required
             />
           </div>
-
-          <div>
+          {error && (
+            <p className="text-red-600 text-sm">{error}</p>
+          )}
+          {/* <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">Role</label>
-            <select className="input" value={role} onChange={(e) => setRole(e.target.value)}>
+            <select className="input" value={role} onChange={handleChange}>
               <option value="pharmacist">Pharmacist</option>
               <option value="warehouse">Warehouse Staff</option>
               <option value="admin">Administrator</option>
             </select>
-          </div>
+          </div> */}
 
-          {error && (
+          {/* {error && (
             <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg text-sm">{error}</div>
-          )}
+          )} */}
 
-          <button type="submit" className="btn btn-primary w-full" disabled={isLoading}>
-            {isLoading ? (
+          <button type="submit" className="btn btn-primary w-full" disabled={loading}>
+            {loading ? (
               <span className="flex items-center justify-center">
                 <svg className="animate-spin -ml-1 mr-2 h-4 w-4 text-white" fill="none" viewBox="0 0 24 24">
                   <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
@@ -92,11 +105,14 @@ export default function Login({ onLogin }) {
                     d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
                   ></path>
                 </svg>
-                Signing in...
+                Logging in...
               </span>
             ) : (
-              "Sign In"
+              "Log In"
             )}
+          </button>
+          <button className="btn btn-primary w-full" disabled={loading} onClick={() => navigate("/register")} >
+            Register
           </button>
         </form>
 
