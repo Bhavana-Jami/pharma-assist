@@ -64,6 +64,24 @@ export default function AdminDashboard({ user }) {
     navigate("/login")
   }
   const handleSwitchToChat = () => {
+    // #region agent log
+    fetch('http://127.0.0.1:7242/ingest/4ad28443-0e80-48a5-9a3c-e944beb084d3', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        sessionId: 'debug-session',
+        runId: 'initial',
+        hypothesisId: 'H1',
+        location: 'AdminDashboard.jsx:handleSwitchToChat',
+        message: 'Admin chat button clicked',
+        data: {
+          // do not log any sensitive data here
+          userRole: user?.role ?? null,
+        },
+        timestamp: Date.now(),
+      }),
+    }).catch(() => { })
+    // #endregion
     navigate("/chat")
   }
   const filteredLogs = queryLogs.filter((log) => {
