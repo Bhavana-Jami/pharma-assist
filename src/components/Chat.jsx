@@ -24,9 +24,8 @@ export default function Chat({ onSwitchToAdmin }) {
     isLoading,
     queryHistory,
     showHistory,
-    response,
   } = useSelector((state) => state.chat)
-
+  console.log("messages", messages)
   const { user } = useSelector((state) => state.auth)
 
   /* -------------------- Effects -------------------- */
@@ -63,8 +62,7 @@ export default function Chat({ onSwitchToAdmin }) {
 
     dispatch(updateInput(""))
   }
-  console.log("oooooooooooo", response)
-
+  
   const handleKeyPress = (e) => {
     if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault()
@@ -151,7 +149,7 @@ export default function Chat({ onSwitchToAdmin }) {
       <div className="flex-1 flex flex-col">
         <div className="bg-white border-b border-gray-200 px-6 py-4">
           <h1 className="text-xl font-bold text-gray-900">
-            Pharmaceutical Support Assistant
+            Pharma Assist
           </h1>
           <p className="text-sm text-gray-600">
             Ask questions about medications, dosages, and pharmaceutical information

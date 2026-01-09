@@ -7,6 +7,8 @@ import PageNotFound from "./components/PageNotFound"
 import AdminDashboard from "./components/AdminDashboard"
 import ErrorPage from "./components/ErrorPage"
 import Unauthorised from "./components/Unauthorised"
+import Inventory from "./components/Inventory"
+import Warehouse from "./components/Warehouse"
 
 function App() {
   return (
@@ -16,7 +18,7 @@ function App() {
       <Route path="/register" element={<Register />} />
       <Route path="/" element={<Login />} />
       <Route path="/error" element={<ErrorPage />} />
-      <Route path="/unauthorised" element={<Unauthorised/>} />
+      <Route path="/unauthorised" element={<Unauthorised />} />
 
       {/* User protected route */}
       <Route
@@ -27,6 +29,7 @@ function App() {
           </ProtectedRoute>
         }
       />
+      <Route path="/warehouse" element={<Warehouse />} />
 
       <Route
         path="/admin"
@@ -36,7 +39,7 @@ function App() {
           </ProtectedRoute>
         }
       />
-
+      <Route path="/inventory" element={<Inventory />} />
 
       {/* Fallback */}
       <Route path="*" element={<PageNotFound />} />

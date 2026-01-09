@@ -1,5 +1,5 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit"
-import { doc, setDoc, getDoc } from "firebase/firestore";
+import { doc, setDoc, getDoc, arrayUnion } from "firebase/firestore";
 import { db } from "../../firebase";
 
 /**
@@ -15,7 +15,7 @@ export const fetchAssistantResponse = createAsyncThunk(
           method: "POST",
           headers: {
             "Content-Type": "application/json",
-            "ngrok-skip-browser-warning": "true"
+            // "ngrok-skip-browser-warning": "true"
           },
           body: JSON.stringify({ query }),
         }
@@ -61,10 +61,13 @@ export const fetchChatHistory = createAsyncThunk(
       if (!user?.uid) throw new Error("User not available");
 
       const snap = await getDoc(doc(db, "chats", user.uid));
-
+      console.log("snap", snap)
+      console.log("snap data", snap.data().chatHistory)
       if (!snap.exists()) return [];
 
+
       return snap.data().chatHistory || [];
+
     } catch (err) {
       return rejectWithValue(err.message);
     }

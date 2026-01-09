@@ -17,7 +17,9 @@ export default function ChatMessage({ message }) {
   if (message.isLowConfidence) {
     return <LowConfidenceAlert />
   }
-
+  function cleanResponse(text = "") {
+    return text.split("[")[0].trim()
+  }
   return (
     <div className="flex justify-start">
       <div className="card max-w-2xl p-4">
@@ -33,7 +35,7 @@ export default function ChatMessage({ message }) {
             </svg>
           </div>
           <div className="flex-1">
-            <p className="text-sm text-gray-900 leading-relaxed">{message.content}</p>
+            <p className="text-sm text-gray-900 leading-relaxed">{cleanResponse(message.content)}</p>
 
             {/* {message.confidence && (
               <div className="mt-3 flex items-center space-x-2">

@@ -1,5 +1,3 @@
-"use client"
-
 export default function QueryHistory({ queries, onSelectQuery }) {
   return (
     <div className="flex-1 overflow-y-auto p-4">

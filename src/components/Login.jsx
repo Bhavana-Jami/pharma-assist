@@ -11,10 +11,13 @@ export default function Login({ onLogin }) {
     (state) => state.auth
   )
   useEffect(() => {
-    if (user !== null) {
-      navigate("/chat")
+    if (user !== null && user?.role) {
+      if (user.role === "admin") navigate("/admin")
+      else if (user.role === "warehouse") navigate("/warehouse")
+      else navigate("/chat")
     }
-  }, [user]);
+  }, [user])
+
   const handleChange = (e) => {
     dispatch(
       updateField({
@@ -35,7 +38,7 @@ export default function Login({ onLogin }) {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary-50 to-primary-100 px-4">
-      <div className="card w-full max-w-md p-8">
+      <div className="card w-full max-w-md p-8 shadow-xl rounded-xl">
         <div className="mb-8 text-center">
           <div className="w-16 h-16 bg-primary-600 rounded-xl flex items-center justify-center mx-auto mb-4">
             <svg className="w-10 h-10 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -47,7 +50,7 @@ export default function Login({ onLogin }) {
               />
             </svg>
           </div>
-          <h1 className="text-2xl font-bold text-gray-900">Pharmaceutical Support</h1>
+          <h1 className="text-2xl font-bold text-gray-900">Pharma Assist</h1>
           <p className="text-gray-600 mt-1">Sign in to access the system</p>
         </div>
 
@@ -116,8 +119,17 @@ export default function Login({ onLogin }) {
           </button>
         </form>
 
-        <p className="mt-6 text-center text-sm text-gray-600">For support access control and role management</p>
+        <p className="mt-6 text-left text-sm text-gray-600">For support access control and role management</p>
+        <div className="mt-6 pt-6 border-t border-gray-200">
+          <p className="text-sm text-gray-600 mb-2">Demo Credentials:</p>
+          <div className="text-xs space-y-1 text-gray-500">
+            <div>Admin: admin@gmail.com / admin1234</div>
+            <div>Pharmacist: pharmacist@gmail.com / pharmacist1234</div>
+            <div>Warehouse: warehouse@gmail.com / warehouse1234</div>
+          </div>
+        </div>
       </div>
+
     </div>
   )
 }
