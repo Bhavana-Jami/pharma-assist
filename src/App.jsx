@@ -8,6 +8,8 @@ import PageNotFound from "./components/PageNotFound"
 import EnhancedAdminDashboard from "./components/EnhancedAdminDashboard"
 import ErrorPage from "./components/ErrorPage"
 import Unauthorised from "./components/Unauthorised"
+import Inventory from "./components/Inventory"
+import Warehouse from "./components/Warehouse"
 
 function App() {
   return (
@@ -38,7 +40,7 @@ function App() {
         }
       />
       <Route path="/error" element={<ErrorPage />} />
-      <Route path="/unauthorised" element={<Unauthorised/>} />
+      <Route path="/unauthorised" element={<Unauthorised />} />
 
       {/* User protected route */}
       <Route

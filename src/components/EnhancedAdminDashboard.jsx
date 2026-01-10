@@ -476,7 +476,7 @@ export default function EnhancedAdminDashboard() {
                 onClick={() => setShowUploadModal(false)}
                 className="text-gray-400 hover:text-gray-600"
               >
-                {/* <X className="w-6 h-6" /> */}
+                <X className="w-6 h-6" />
               </button>
             </div>
             <FileUpload onUploadSuccess={handleUploadSuccess} />

@@ -34,7 +34,7 @@ export const fetchAssistantResponse = createAsyncThunk(
       } catch (fetchError) {
         // Handle network errors
         if (fetchError.message.includes("Failed to fetch") || fetchError.name === "TypeError") {
-          throw new Error("Unable to connect to the server. Server might be down. Please try again later. Contact admin if the problem persists.");
+          throw new Error("Unable to connect to the server. Please check your internet connection and ensure the server is running.");
         }
         throw fetchError
       }

@@ -179,19 +179,18 @@ export default function Chat({ onSwitchToAdmin, userRole }) {
       // The useEffect will detect it and start streaming after minimum time
     } catch (error) {
       // Error handling with minimum loading time
-      dispatch(setLoading(false))
-      // const elapsedTime = Date.now() - requestStartTime
+      const elapsedTime = Date.now() - requestStartTime
       
-      // if (elapsedTime >= MIN_LOADING_TIME) {
-      //   // Minimum time already passed, show error immediately
-      //   dispatch(setLoading(false))
-      // } else {
-      //   // Wait for minimum time before showing error
-      //   minLoadingTimerRef.current = setTimeout(() => {
-      //     dispatch(setLoading(false))
-      //     minLoadingTimerRef.current = null
-      //   }, MIN_LOADING_TIME - elapsedTime)
-      // }
+      if (elapsedTime >= MIN_LOADING_TIME) {
+        // Minimum time already passed, show error immediately
+        dispatch(setLoading(false))
+      } else {
+        // Wait for minimum time before showing error
+        minLoadingTimerRef.current = setTimeout(() => {
+          dispatch(setLoading(false))
+          minLoadingTimerRef.current = null
+        }, MIN_LOADING_TIME - elapsedTime)
+      }
       // Error message already added by slice
     }
   }
@@ -350,7 +349,7 @@ export default function Chat({ onSwitchToAdmin, userRole }) {
       <div className="flex-1 flex flex-col">
         <div className="bg-white border-b border-gray-200 px-6 py-4">
           <h1 className="text-xl font-bold text-gray-900">
-            Pharmaceutical Support Assistant
+            Pharma Assist
           </h1>
           <p className="text-sm text-gray-600">
             {isWarehouse
@@ -371,8 +370,8 @@ export default function Chat({ onSwitchToAdmin, userRole }) {
                   : message
                 return <ChatMessage key={message.id} message={displayMessage} />
               })}
-              {isLoading ? <LoadingIndicator />
-              :error && !isLoading && (
+              {isLoading && <LoadingIndicator />}
+              {error && !isLoading && (
                 <div className="bg-red-50 border border-red-200 rounded-lg p-4">
                   <div className="flex items-start gap-3">
                     <div className="flex-shrink-0">

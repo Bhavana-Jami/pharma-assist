@@ -7,7 +7,7 @@ export default function ChatMessage({ message }) {
   if (message.type === "user") {
     return (
       <div className="flex justify-end">
-        <div className="bg-slate-300 px-4 py-3 rounded-2xl rounded-tr-sm max-w-2xl shadow-sm">
+        <div className="bg-primary-600 text-white px-4 py-3 rounded-2xl rounded-tr-sm max-w-2xl shadow-sm">
           <p className="text-sm leading-relaxed">{message.content}</p>
         </div>
       </div>
@@ -52,9 +52,9 @@ export default function ChatMessage({ message }) {
   
   return (
     <div className="flex justify-start">
-      <div className="bg-blue-300 px-4 py-3 rounded-2xl rounded-tl-sm max-w-2xl shadow-sm">
+      <div className="card max-w-2xl p-4">
         <div className="flex items-start space-x-3">
-          <div className="bg-primary-600 px-4 py-3 rounded-2xl rounded-tr-sm max-w-2xl shadow-sm">
+          <div className="w-8 h-8 bg-primary-100 rounded-full flex items-center justify-center flex-shrink-0">
             <svg className="w-5 h-5 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path
                 strokeLinecap="round"
