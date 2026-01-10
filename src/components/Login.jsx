@@ -7,7 +7,7 @@ export default function Login({ onLogin }) {
   const dispatch = useDispatch()
   const navigate = useNavigate()
 
-  const { email, password, loading, error, role, user } = useSelector(
+  const { email, password, loginLoading: loading, loginError: error, role, user } = useSelector(
     (state) => state.auth
   )
   useEffect(() => {
@@ -79,7 +79,14 @@ export default function Login({ onLogin }) {
             />
           </div>
           {error && (
-            <p className="text-red-600 text-sm">{error}</p>
+            <div className="bg-red-50 border border-red-200 rounded-lg p-3">
+              <div className="flex items-start gap-2">
+                <svg className="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <p className="text-red-700 text-sm">{error}</p>
+              </div>
+            </div>
           )}
           {/* <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">Role</label>

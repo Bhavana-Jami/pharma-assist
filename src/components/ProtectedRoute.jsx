@@ -9,10 +9,9 @@ export default function ProtectedRoute({ children, allowedRoles }) {
   if (isLoading) return null
   if (!isAuthenticated) return <Navigate to="/login" replace />
 
-  // if (allowedRoles && !allowedRoles.includes(user?.role)) {
-  //   return <Navigate to="/chat" replace />
-  // }
-  // if (allowedRoles &&!allowedRoles.includes(user?.role)) return <Navigate to="/unauthorised" />;
-
+  if (allowedRoles && !allowedRoles.includes(user?.role)) {
+    return <Navigate to="/unauthorised" replace />
+  }
+  
   return children
 }

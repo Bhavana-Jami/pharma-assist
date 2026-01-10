@@ -6,9 +6,34 @@ export default function ChatMessage({ message }) {
 
   if (message.type === "user") {
     return (
-      <div className="flex justify-end bg-sky-200 rounded-sm">
-        <div className="bg-primary-600 text-black px-4 py-3 rounded-lg max-w-2xl">
-          <p className="text-sm">{message.content}</p>
+      <div className="flex justify-end">
+        <div className="bg-slate-300 px-4 py-3 rounded-2xl rounded-tr-sm max-w-2xl shadow-sm">
+          <p className="text-sm leading-relaxed">{message.content}</p>
+        </div>
+      </div>
+    )
+  }
+
+  if (message.type === "error") {
+    return (
+      <div className="flex justify-start">
+        <div className="card max-w-2xl p-4 border-l-4 border-red-500 bg-red-50">
+          <div className="flex items-start space-x-3">
+            <div className="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center flex-shrink-0">
+              <svg className="w-5 h-5 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                />
+              </svg>
+            </div>
+            <div className="flex-1">
+              <p className="text-sm font-medium text-red-800 mb-1">Error</p>
+              <p className="text-sm text-red-700 leading-relaxed">{message.content}</p>
+            </div>
+          </div>
         </div>
       </div>
     )
@@ -17,12 +42,19 @@ export default function ChatMessage({ message }) {
   if (message.isLowConfidence) {
     return <LowConfidenceAlert />
   }
-
+  function cleanResponse(text = "") {
+    if (!text) return ""
+    return text.split("[")[0].trim()
+  }
+  
+  const displayText = cleanResponse(message.content || "")
+  const isStreaming = message.isStreaming && displayText.length > 0
+  
   return (
     <div className="flex justify-start">
-      <div className="card max-w-2xl p-4">
+      <div className="bg-blue-300 px-4 py-3 rounded-2xl rounded-tl-sm max-w-2xl shadow-sm">
         <div className="flex items-start space-x-3">
-          <div className="w-8 h-8 bg-primary-100 rounded-full flex items-center justify-center flex-shrink-0">
+          <div className="bg-primary-600 px-4 py-3 rounded-2xl rounded-tr-sm max-w-2xl shadow-sm">
             <svg className="w-5 h-5 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path
                 strokeLinecap="round"
@@ -33,7 +65,10 @@ export default function ChatMessage({ message }) {
             </svg>
           </div>
           <div className="flex-1">
-            <p className="text-sm text-gray-900 leading-relaxed">{message.content}</p>
+            <p className="text-sm text-gray-900 leading-relaxed">
+              {displayText}
+              {isStreaming && <span className="inline-block w-2 h-4 bg-primary-600 ml-1 animate-pulse">|</span>}
+            </p>
 
             {/* {message.confidence && (
               <div className="mt-3 flex items-center space-x-2">

@@ -156,7 +156,17 @@ const authSlice = createSlice({
       })
 
       // LOGOUT
+      .addCase(logoutUser.pending, (state) => {
+        state.isLoading = true
+      })
       .addCase(logoutUser.fulfilled, (state) => {
+        state.user = null
+        state.isAuthenticated = false
+        state.isLoading = false
+      })
+      .addCase(logoutUser.rejected, (state) => {
+        state.isLoading = false
+        // Still clear user on logout error
         state.user = null
         state.isAuthenticated = false
       })
