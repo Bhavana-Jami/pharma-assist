@@ -5,7 +5,7 @@ import { ArrowLeft, Package } from "lucide-react"
 import { fetchInventory, buyMedicine } from "../store/inventorySlice"
 
 export default function Inventory() {
-  const navigate = useNavigate()
+    const navigate = useNavigate()
     const dispatch = useDispatch()
     const { medicines: inventory, loading } = useSelector(
         (state) => state.inventory
@@ -27,7 +27,12 @@ export default function Inventory() {
 
 
     const { user } = useSelector((state) => state.auth)
-
+    if (loading) {
+        return <div>Loading inventory...</div>
+    }
+    if (!inventory) {
+        return <div>Something went wrong. Please try again later.</div>
+    }
     return (
         <div className="min-h-screen bg-gray-50">
             {/* Header */}
