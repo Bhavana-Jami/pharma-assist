@@ -2,6 +2,9 @@ import { createSlice, createAsyncThunk } from "@reduxjs/toolkit"
 import { doc, setDoc, getDoc, arrayUnion, serverTimestamp } from "firebase/firestore";
 import { db } from "../../firebase";
 
+// Use Vite env var when available; fall back to local mock server
+const BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:4000"
+
 /**
  * Simulated RAG / assistant response
  */
@@ -13,17 +16,11 @@ export const fetchAssistantResponse = createAsyncThunk(
       
       // Try to fetch response from API
       try {
-        const response = await fetch(
-          `https://nixon-unguyed-toweringly.ngrok-free.dev/chat`,
-          {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              // "ngrok-skip-browser-warning": "true"
-            },
-            body: JSON.stringify({ query }),
-          }
-        )
+        const response = await fetch(`${BASE_URL}/chat`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ query }),
+        })
         
         if (!response.ok) {
           throw new Error(`HTTP error! status: ${response.status}`);

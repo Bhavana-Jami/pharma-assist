@@ -1,6 +1,7 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit"
 
-const BASE_URL = "https://nixon-unguyed-toweringly.ngrok-free.dev"
+// Use Vite env var when available; fall back to local mock server for development
+const BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:4000"
 
 /**
  * GET inventory
@@ -9,16 +10,10 @@ export const fetchInventory = createAsyncThunk(
   "inventory/fetchInventory",
   async (_, { rejectWithValue }) => {
     try {
-      const res = await fetch(
-        "https://nixon-unguyed-toweringly.ngrok-free.dev/inventory",
-        {
-          method: "GET",
-          headers: {
-            "Content-Type": "application/json",
-            "ngrok-skip-browser-warning": "true"
-          }
-        }
-      )
+      const res = await fetch(`${BASE_URL}/inventory`, {
+        method: "GET",
+        headers: { "Content-Type": "application/json" },
+      })
 
       if (!res.ok) throw new Error("Failed to fetch inventory")
       return await res.json()
